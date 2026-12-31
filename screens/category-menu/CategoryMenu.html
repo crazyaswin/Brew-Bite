@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew &amp; Bite â€” Menu &amp; Customization</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen max-w-3xl mx-auto flex flex-col pb-24">
+    <!-- Sticky Top Header + Category Tabs -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/50">
+      <div class="px-page-margin pt-3 pb-2 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a
+            href="../main-menu/MainMenu.html"
+            aria-label="Back to Main Menu"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <h1 id="page-cat-title" class="font-headline text-headline-md text-light-on-surface truncate" data-design-text-token="headline-md">Fresh Menu</h1>
+            <p id="page-cat-desc" class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Tap any item to customize or add</p>
+          </div>
+        </div>
+
+        <a
+          href="../cart/CartPage.html"
+          aria-label="Open Cart"
+          class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span id="header-cart-count" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-orange text-on-orange font-mono text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </a>
+      </div>
+
+      <!-- Search within menu -->
+      <div class="px-page-margin pb-2.5">
+        <label for="cat-search" class="sr-only">Search within menu</label>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            id="cat-search"
+            type="search"
+            placeholder="Search Lemon Juice, Oreo Shake, Pizza..."
+            class="w-full pl-10 pr-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Category Tab Navigation -->
+      <div
+        data-component-id="tabs-horizontal"
+        data-component-type="tabs"
+        data-component-variant="horizontal"
+        class="px-page-margin pb-2.5"
+      >
+        <div role="tablist" aria-label="Menu sections" id="section-tablist" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Section-Based Product Listing -->
+    <main id="menu-sections" class="flex-1 px-page-margin pt-4 flex flex-col gap-section">
+      <!-- Sections populated by JS -->
+    </main>
+
+    <!-- Product Customization Modal / Bottom Sheet -->
+    <dialog
+      id="customize-dialog"
+      data-component-id="modal-standard"
+      data-component-type="modal"
+      data-component-variant="standard"
+      aria-labelledby="cust-title"
+      class="w-full max-w-md m-auto mb-0 sm:mb-auto rounded-t-xl sm:rounded-xl bg-light-surface-container-lowest text-light-on-surface p-0 shadow-xl border border-light-outline-variant/40 backdrop:bg-charcoal/60"
+    >
+      <div class="flex flex-col max-h-[85vh]">
+        <!-- Modal Header -->
+        <header class="flex items-start gap-gutter-md p-gutter-lg border-b border-light-outline-variant/50">
+          <img id="cust-img" src="../../images/cat_fresh_juice.jpg" alt="" class="w-16 h-16 rounded-md object-cover shrink-0 bg-light-surface-container">
+          <div class="flex-1 min-w-0">
+            <h2 id="cust-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Lemon Juice</h2>
+            <p id="cust-question" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">How would you like your lemon juice?</p>
+            <p id="cust-base-price" class="font-mono text-mono-md text-light-primary tabular-nums mt-0.5" data-design-text-token="mono-md">Base: â‚¹40</p>
+          </div>
+          <button
+            type="button"
+            id="cust-close-btn"
+            aria-label="Close customization"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Dynamic Customization Groups -->
+        <div id="cust-groups" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+          <!-- Populated dynamically per product -->
+        </div>
+
+        <!-- Quantity & Confirm Footer -->
+        <footer class="p-gutter-lg border-t border-light-outline-variant/50 bg-light-surface-container-low flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quantity</span>
+            <div class="inline-flex items-center gap-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1">
+              <button type="button" id="cust-qty-minus" aria-label="Decrease quantity" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+              </button>
+              <span id="cust-qty" class="font-mono text-mono-md tabular-nums min-w-[20px] text-center" data-design-text-token="mono-md">1</span>
+              <button type="button" id="cust-qty-plus" aria-label="Increase quantity" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button
+              type="button"
+              id="cust-cancel-btn"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              class="px-5 py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg"
+            >
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button
+              type="button"
+              id="cust-confirm-btn"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm"
+            >
+              <span data-design-text-token="label-lg">Confirm &amp; Add &bull; <span id="cust-total-price" class="font-mono tabular-nums">â‚¹40</span></span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Add to Cart Confirmation & Continue Shopping Dialog -->
+    <dialog
+      id="added-dialog"
+      data-component-id="modal-standard"
+      data-component-type="modal"
+      data-component-variant="standard"
+      aria-labelledby="added-title"
+      class="w-full max-w-sm m-auto rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-xl shadow-xl border border-light-outline-variant/40 backdrop:bg-charcoal/50"
+    >
+      <div class="flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+        </div>
+        <div>
+          <h2 id="added-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Added to your cart!</h2>
+          <p id="added-summary" class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Lemon Juice &times; 1 &bull; â‚¹40</p>
+          <p id="added-customs" class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm"></p>
+        </div>
+        <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Would you like to try something else?</p>
+        <div class="w-full flex flex-col gap-gutter-sm">
+          <button
+            type="button"
+            id="explore-more-btn"
+            class="w-full px-5 py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container"
+          >
+            <span data-design-text-token="label-lg">Explore More Items</span>
+          </button>
+          <a
+            href="../cart/CartPage.html"
+            class="w-full inline-flex items-center justify-center gap-gutter-xs px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm"
+          >
+            <span data-design-text-token="label-lg">Go to Cart</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Persistent Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant/60 shadow-lg">
+      <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
+        <a href="../main-menu/MainMenu.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../category-menu/CategoryMenu.html?cat=drinks" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary font-bold">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">restaurant_menu</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Menu</span>
+        </a>
+        <a href="../cart/CartPage.html" class="relative flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <div class="relative">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="nav-cart-count" class="absolute -top-1 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-orange text-on-orange font-mono text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </div>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Cart</span>
+        </a>
+        <a href="../order-success/OrderSuccess.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Orders</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var sections = [
+        {
+          id: 'fresh-juices',
+          title: 'Fresh Juice',
+          items: [
+            {
+              id: 'lemon-juice', name: 'Lemon Juice', price: 40, veg: true, bestseller: true, available: true,
+              desc: 'Freshly squeezed citrus cooler with your choice of sweet or salt.',
+              img: '../../images/cat_fresh_juice.jpg',
+              question: 'How would you like your lemon juice?',
+              groups: [
+                { id: 'sweetness', label: 'Sweetness', type: 'single', required: true, options: [
+                  { label: 'Sweet', price: 0 }, { label: 'Salt', price: 0 }, { label: 'Normal', price: 0 }, { label: 'No sugar', price: 0 }
+                ]},
+                { id: 'ice', label: 'Ice Preference', type: 'single', required: false, options: [
+                  { label: 'With Ice', price: 0 }, { label: 'Without Ice', price: 0 }
+                ]},
+                { id: 'intensity', label: 'Sweetness Intensity', type: 'single', required: false, options: [
+                  { label: 'Mild', price: 0 }, { label: 'Medium', price: 0 }, { label: 'Extra', price: 0 }
+                ]},
+                { id: 'addons', label: 'Additional Ingredients', type: 'multi', required: false, options: [
+                  { label: 'Extra Lemon', price: 10 }, { label: 'Mint', price: 10 }, { label: 'Ginger', price: 10 }
+                ]}
+              ]
+            },
+            {
+              id: 'watermelon-juice', name: 'Watermelon Juice', price: 60, veg: true, bestseller: true, available: true,
+              desc: 'Chilled, hydrating watermelon pressed fresh to order.',
+              img: '../../images/cat_fresh_juice.jpg',
+              question: 'Customize your Watermelon Juice',
+              groups: [
+                { id: 'sugar', label: 'Sugar Level', type: 'single', required: true, options: [
+                  { label: 'Normal', price: 0 }, { label: 'No Sugar', price: 0 }, { label: 'Less Sugar', price: 0 }, { label: 'Extra Sweet', price: 0 }
+                ]},
+                { id: 'ice', label: 'Ice Preference', type: 'single', required: false, options: [
+                  { label: 'With Ice', price: 0 }, { label: 'Without Ice', price: 0 }
+                ]}
+              ]
+            },
+            { id: 'muskmelon-juice', name: 'Muskmelon Juice', price: 60, veg: true, bestseller: false, available: true, desc: 'Velvety, naturally sweet muskmelon blend.', img: '../../images/cat_fresh_juice.jpg', groups: [
+              { id: 'sugar', label: 'Sugar Level', type: 'single', required: true, options: [{ label: 'Normal', price: 0 }, { label: 'No Sugar', price: 0 }, { label: 'Less Sugar', price: 0 }] },
+              { id: 'ice', label: 'Ice Preference', type: 'single', required: false, options: [{ label: 'With Ice', price: 0 }, { label: 'Without Ice', price: 0 }] }
+            ]},
+            { id: 'papaya-juice', name: 'Papaya Juice', price: 60, veg: true, bestseller: false, available: true, desc: 'Smooth ripe papaya juice with a hint of lime.', img: '../../images/cat_fresh_juice.jpg', groups: [] },
+            { id: 'orange-juice', name: 'Orange Juice', price: 70, veg: true, bestseller: true, available: true, desc: '100% cold-pressed Nagpur oranges.', img: '../../images/cat_fresh_juice.jpg', groups: [
+              { id: 'ice', label: 'Ice Preference', type: 'single', required: true, options: [{ label: 'With Ice', price: 0 }, { label: 'Without Ice', price: 0 }] }
+            ]},
+            { id: 'pineapple-juice', name: 'Pineapple Juice', price: 70, veg: true, bestseller: false, available: true, desc: 'Tangy golden pineapple pressed fresh.', img: '../../images/cat_fresh_juice.jpg', groups: [] },
+            { id: 'pomegranate-juice', name: 'Pomegranate Juice', price: 90, veg: true, bestseller: false, available: true, desc: 'Rich ruby anar juice, no added water.', img: '../../images/cat_fresh_juice.jpg', groups: [] },
+            { id: 'grape-juice', name: 'Grape Juice', price: 70, veg: true, bestseller: false, available: true, desc: 'Sweet black grape cooler.', img: '../../images/cat_fresh_juice.jpg', groups: [] },
+            { id: 'apple-juice', name: 'Apple Juice', price: 80, veg: true, bestseller: false, available: true, desc: 'Crisp orchard apples pressed fresh.', img: '../../images/cat_fresh_juice.jpg', groups: [] },
+            { id: 'mixed-fruit-juice', name: 'Mixed Fruit Juice', price: 90, veg: true, bestseller: false, available: false, desc: 'Seasonal fruit medley. (Currently sold out)', img: '../../images/cat_fresh_juice.jpg', groups: [] }
+          ]
+        },
+        {
+          id: 'milkshakes',
+          title: 'Milkshakes',
+          items: [
+            { id: 'vanilla-shake', name: 'Vanilla Milkshake', price: 90, veg: true, bestseller: false, available: true, desc: 'Classic Madagascar vanilla bean shake.', img: '../../images/cat_milkshake.jpg', groups: [
+              { id: 'style', label: 'Consistency', type: 'single', required: true, options: [{ label: 'Regular', price: 0 }, { label: 'Thick', price: 15 }] }
+            ]},
+            {
+              id: 'chocolate-shake', name: 'Chocolate Milkshake', price: 100, veg: true, bestseller: true, available: true,
+              desc: 'Rich Belgian cocoa blended with chilled milk & cream.',
+              img: '../../images/cat_milkshake.jpg',
+              question: 'Customize your Chocolate Milkshake',
+              groups: [
+                { id: 'texture', label: 'Style', type: 'single', required: true, options: [
+                  { label: 'Regular', price: 0 }, { label: 'Thick', price: 20 }
+                ]},
+                { id: 'extras', label: 'Add-ons', type: 'multi', required: false, options: [
+                  { label: 'Extra Chocolate', price: 20 }, { label: 'Extra Ice Cream', price: 30 }, { label: 'No Ice', price: 0 }
+                ]}
+              ]
+            },
+            { id: 'strawberry-shake', name: 'Strawberry Milkshake', price: 100, veg: true, bestseller: false, available: true, desc: 'Real strawberry compote & cream.', img: '../../images/cat_milkshake.jpg', groups: [] },
+            { id: 'oreo-shake', name: 'Oreo Milkshake', price: 120, veg: true, bestseller: true, available: true, desc: 'Crushed Oreo cookies & vanilla cream.', img: '../../images/cat_milkshake.jpg', groups: [
+              { id: 'extras', label: 'Add-ons', type: 'multi', required: false, options: [{ label: 'Extra Ice Cream', price: 30 }, { label: 'Extra Oreo Crumble', price: 20 }] }
+            ]},
+            { id: 'banana-shake', name: 'Banana Milkshake', price: 90, veg: true, bestseller: false, available: true, desc: 'Creamy ripe banana with honey.', img: '../../images/cat_milkshake.jpg', groups: [] },
+            { id: 'butterscotch-shake', name: 'Butterscotch Milkshake', price: 110, veg: true, bestseller: false, available: true, desc: 'Caramelized praline crunch & cream.', img: '../../images/cat_milkshake.jpg', groups: [] }
+          ]
+        },
+        {
+          id: 'cold-beverages',
+          title: 'Mojitos & Cold Drinks',
+          items: [
+            { id: 'virgin-mojito', name: 'Classic Mint Mojito', price: 90, veg: true, bestseller: true, available: true, desc: 'Crushed mint, lime, and sparkling soda.', img: '../../images/cat_cold_brew.jpg', groups: [] },
+            { id: 'iced-latte', name: 'Iced Caramel Latte', price: 130, veg: true, bestseller: true, available: true, desc: 'Double espresso over ice with oat or dairy milk.', img: '../../images/cat_cold_brew.jpg', groups: [] }
+          ]
+        },
+        {
+          id: 'hot-beverages',
+          title: 'Hot Drinks',
+          items: [
+            { id: 'cappuccino', name: 'Artisan Cappuccino', price: 110, veg: true, bestseller: true, available: true, desc: 'Velvety microfoam over freshly pulled espresso.', img: '../../images/cat_hot_coffee.jpg', groups: [] },
+            { id: 'masala-chai', name: 'Spiced Masala Chai', price: 50, veg: true, bestseller: false, available: true, desc: 'Brewed with crushed cardamom and ginger.', img: '../../images/cat_hot_coffee.jpg', groups: [] }
+          ]
+        },
+        {
+          id: 'snacks',
+          title: 'Snacks',
+          items: [
+            { id: 'french-fries', name: 'French Fries', price: 80, veg: true, bestseller: true, available: true, desc: 'Crispy golden salted fries with tomato dip.', img: '../../images/cat_snacks.jpg', groups: [] },
+            { id: 'masala-fries', name: 'Masala Fries', price: 100, veg: true, bestseller: false, available: true, desc: 'Tossed in house peri-peri & chaat spice.', img: '../../images/cat_snacks.jpg', groups: [] },
+            { id: 'veg-nuggets', name: 'Veg Nuggets', price: 100, veg: true, bestseller: false, available: true, desc: '6 pcs crunchy vegetable nuggets.', img: '../../images/cat_snacks.jpg', groups: [] },
+            { id: 'garlic-bread', name: 'Garlic Bread', price: 110, veg: true, bestseller: true, available: true, desc: 'Toasted herb-garlic baguette slices.', img: '../../images/cat_snacks.jpg', groups: [] },
+            { id: 'cheese-balls', name: 'Cheese Balls', price: 120, veg: true, bestseller: false, available: true, desc: 'Molten cheddar & mozzarella bites.', img: '../../images/cat_snacks.jpg', groups: [] }
+          ]
+        },
+        {
+          id: 'sandwiches',
+          title: 'Sandwiches',
+          items: [
+            {
+              id: 'veg-sandwich', name: 'Veg Sandwich', price: 90, veg: true, bestseller: false, available: true,
+              desc: 'Crisp cucumber, tomato, onion & green chutney.',
+              img: '../../images/cat_sandwich.jpg',
+              question: 'Customize your Sandwich',
+              groups: [
+                { id: 'toast', label: 'Preparation', type: 'single', required: true, options: [{ label: 'Toasted', price: 0 }, { label: 'Not Toasted', price: 0 }] },
+                { id: 'addons', label: 'Add-ons & Removals', type: 'multi', required: false, options: [
+                  { label: 'Extra Cheese', price: 30 }, { label: 'Extra Vegetables', price: 20 }, { label: 'No Onion', price: 0 }, { label: 'No Tomato', price: 0 }
+                ]}
+              ]
+            },
+            { id: 'grilled-cheese-sandwich', name: 'Grilled Cheese Sandwich', price: 120, veg: true, bestseller: true, available: true, desc: 'Golden grilled bread with melted cheddar.', img: '../../images/cat_sandwich.jpg', groups: [
+              { id: 'addons', label: 'Add-ons', type: 'multi', required: false, options: [{ label: 'Extra Cheese', price: 30 }, { label: 'No Onion', price: 0 }] }
+            ]},
+            { id: 'paneer-sandwich', name: 'Paneer Sandwich', price: 130, veg: true, bestseller: true, available: true, desc: 'Spiced tandoori paneer & bell peppers.', img: '../../images/cat_sandwich.jpg', groups: [] },
+            { id: 'club-sandwich', name: 'Club Sandwich', price: 150, veg: true, bestseller: false, available: true, desc: 'Triple-decker cafe classic with fries.', img: '../../images/cat_sandwich.jpg', groups: [] }
+          ]
+        },
+        {
+          id: 'burgers',
+          title: 'Burgers',
+          items: [
+            {
+              id: 'veg-burger', name: 'Veg Burger', price: 100, veg: true, bestseller: false, available: true,
+              desc: 'Crispy herb-potato patty, lettuce & house mayo.',
+              img: '../../images/cat_burger.jpg',
+              question: 'Customize your Burger',
+              groups: [
+                { id: 'spice', label: 'Spice Level', type: 'single', required: true, options: [{ label: 'Mild', price: 0 }, { label: 'Medium', price: 0 }, { label: 'Hot', price: 0 }] },
+                { id: 'extras', label: 'Add-ons & Removals', type: 'multi', required: false, options: [
+                  { label: 'Extra Cheese', price: 30 }, { label: 'Extra Patty', price: 50 }, { label: 'Extra Sauce', price: 15 }, { label: 'No Onion', price: 0 }, { label: 'No Tomato', price: 0 }
+                ]}
+              ]
+            },
+            { id: 'cheese-burger', name: 'Cheese Burger', price: 130, veg: true, bestseller: true, available: true, desc: 'Melted cheddar slice over crispy patty.', img: '../../images/cat_burger.jpg', groups: [] },
+            { id: 'paneer-burger', name: 'Paneer Burger', price: 140, veg: true, bestseller: false, available: true, desc: 'Crispy spiced paneer fillet & slaw.', img: '../../images/cat_burger.jpg', groups: [] },
+            { id: 'double-cheese-burger', name: 'Double Cheese Burger', price: 160, veg: true, bestseller: false, available: true, desc: 'Double patty & double melted cheese.', img: '../../images/cat_burger.jpg', groups: [] }
+          ]
+        },
+        {
+          id: 'pizza',
+          title: 'Pizza',
+          items: [
+            {
+              id: 'margherita-pizza', name: 'Margherita Pizza', price: 150, veg: true, bestseller: true, available: true,
+              desc: 'San Marzano tomato, fresh mozzarella & basil.',
+              img: '../../images/cat_pizza.jpg',
+              question: 'Choose size & crust',
+              groups: [
+                { id: 'size', label: 'Size', type: 'single', required: true, options: [
+                  { label: 'Small (7")', price: 0 }, { label: 'Medium (10")', price: 70 }, { label: 'Large (12")', price: 130 }
+                ]},
+                { id: 'crust', label: 'Crust', type: 'single', required: true, options: [
+                  { label: 'Regular Crust', price: 0 }, { label: 'Thin Crust', price: 0 }
+                ]},
+                { id: 'toppings', label: 'Extra Toppings', type: 'multi', required: false, options: [
+                  { label: 'Extra Cheese', price: 40 }, { label: 'Extra Olives & Jalapenos', price: 30 }
+                ]}
+              ]
+            },
+            { id: 'farmhouse-pizza', name: 'Farmhouse Pizza', price: 200, veg: true, bestseller: true, available: true, desc: 'Bell peppers, mushrooms, sweet corn & olives.', img: '../../images/cat_pizza.jpg', groups: [] },
+            { id: 'paneer-pizza', name: 'Paneer Pizza', price: 190, veg: true, bestseller: false, available: true, desc: 'Smoky tikka paneer, red onion & mozzarella.', img: '../../images/cat_pizza.jpg', groups: [] },
+            { id: 'cheese-burst-pizza', name: 'Cheese Burst Pizza', price: 220, veg: true, bestseller: false, available: true, desc: 'Liquid cheddar-stuffed crust & extra mozzarella.', img: '../../images/cat_pizza.jpg', groups: [] }
+          ]
+        },
+        {
+          id: 'desserts',
+          title: 'Desserts & Ice Cream',
+          items: [
+            { id: 'brownie-sundae', name: 'Warm Brownie & Ice Cream', price: 140, veg: true, bestseller: true, available: true, desc: 'Fudge brownie with vanilla scoop & hot chocolate.', img: '../../images/cat_dessert.jpg', groups: [] },
+            { id: 'choco-lava', name: 'Choco Lava Cake', price: 110, veg: true, bestseller: false, available: true, desc: 'Warm molten chocolate center.', img: '../../images/cat_dessert.jpg', groups: [] }
+          ]
+        }
+      ];
+
+      function getCart() {
+        try {
+          var raw = localStorage.getItem('bb_cart');
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return [
+          { id: 'lemon-juice', name: 'Lemon Juice', price: 40, qty: 2, img: '../../images/cat_fresh_juice.jpg', customs: ['Sweet', 'Without Ice', 'Extra Lemon (+â‚¹10)'], unitExtra: 10 },
+          { id: 'chocolate-shake', name: 'Chocolate Milkshake', price: 100, qty: 1, img: '../../images/cat_milkshake.jpg', customs: ['Thick (+â‚¹20)', 'Extra Chocolate (+â‚¹20)'], unitExtra: 40 }
+        ];
+      }
+
+      function saveCart(cart) {
+        try { localStorage.setItem('bb_cart', JSON.stringify(cart)); } catch (e) {}
+        updateCartBadges(cart);
+      }
+
+      function updateCartBadges(cart) {
+        var count = cart.reduce(function (s, i) { return s + (i.qty || 1); }, 0);
+        ['header-cart-count', 'nav-cart-count'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) { el.textContent = count; el.hidden = count === 0; }
+        });
+      }
+
+      // Render Tabs
+      var tablist = document.getElementById('section-tablist');
+      tablist.innerHTML = sections.map(function (sec, idx) {
+        var active = idx === 0;
+        return (
+          '<button role="tab" type="button" data-target="' + sec.id + '" aria-selected="' + active + '" ' +
+          'class="sec-tab shrink-0 px-4 py-1.5 rounded-full font-body text-label-lg transition-colors duration-state-change ' +
+          (active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high') + '">' +
+          '<span data-design-text-token="label-lg">' + sec.title + '</span></button>'
+        );
+      }).join('');
+
+      function setActiveTab(secId) {
+        document.querySelectorAll('.sec-tab').forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-target') === secId;
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          btn.className = 'sec-tab shrink-0 px-4 py-1.5 rounded-full font-body text-label-lg transition-colors duration-state-change ' +
+            (isMatch ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high');
+          if (isMatch) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      }
+
+      tablist.addEventListener('click', function (e) {
+        var btn = e.target.closest('.sec-tab');
+        if (!btn) return;
+        var targetId = btn.getAttribute('data-target');
+        setActiveTab(targetId);
+        var el = document.getElementById('sec-' + targetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Render Product Sections
+      var menuContainer = document.getElementById('menu-sections');
+      var allItemsMap = {};
+      sections.forEach(function (s) {
+        s.items.forEach(function (it) { allItemsMap[it.id] = it; });
+      });
+
+      function renderSections(filter) {
+        var q = (filter || '').trim().toLowerCase();
+        menuContainer.innerHTML = sections.map(function (sec) {
+          var filtered = sec.items.filter(function (it) {
+            return !q || it.name.toLowerCase().indexOf(q) !== -1 || it.desc.toLowerCase().indexOf(q) !== -1;
+          });
+          if (filtered.length === 0) return '';
+
+          var cardsHtml = filtered.map(function (it) {
+            var vegDot = it.veg
+              ? '<span class="inline-flex items-center justify-center w-4 h-4 rounded-sm border border-success shrink-0" title="Vegetarian"><span class="w-2 h-2 rounded-full bg-success"></span></span>'
+              : '<span class="inline-flex items-center justify-center w-4 h-4 rounded-sm border border-light-error shrink-0" title="Non-Vegetarian"><span class="w-2 h-2 rounded-full bg-light-error"></span></span>';
+
+            var bestsellerTag = it.bestseller
+              ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-orange-container text-on-orange-container font-body text-label-sm" data-design-text-token="label-sm">Bestseller</span>'
+              : '';
+
+            var actionBtn = it.available
+              ? '<button type="button" data-add-id="' + it.id + '" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" ' +
+                'class="add-item-btn inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-orange-container text-on-orange-container hover:bg-light-secondary-container active:scale-95 transition-transform duration-state-change font-body text-label-lg">' +
+                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>' +
+                '<span data-design-text-token="label-lg">' + (it.groups && it.groups.length > 0 ? 'Customize' : 'Add') + '</span></button>'
+              : '<button type="button" disabled class="px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md opacity-60 cursor-not-allowed"><span data-design-text-token="label-md">Sold Out</span></button>';
+
+            return (
+              '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" ' +
+              'class="rounded-lg bg-light-surface-container-lowest p-gutter-md shadow-sm border border-light-outline-variant/40 flex items-center gap-gutter-md">' +
+                '<div class="flex-1 min-w-0 flex flex-col gap-1.5">' +
+                  '<div class="flex items-center gap-gutter-xs flex-wrap">' + vegDot + bestsellerTag + '</div>' +
+                  '<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + it.name + '</h3>' +
+                  '<p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2" data-design-text-token="body-sm">' + it.desc + '</p>' +
+                  '<div class="flex items-center justify-between pt-1">' +
+                    '<span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">â‚¹' + it.price + '</span>' +
+                    actionBtn +
+                  '</div>' +
+                '</div>' +
+                '<img src="' + it.img + '" alt="' + it.name + '" class="w-24 h-24 rounded-md object-cover shrink-0 bg-light-surface-container">' +
+              '</article>'
+            );
+          }).join('');
+
+          return (
+            '<section id="sec-' + sec.id + '" data-sec-id="' + sec.id + '" class="scroll-mt-40 flex flex-col gap-gutter-md">' +
+              '<div class="flex items-baseline justify-between border-b border-light-outline-variant/40 pb-1.5">' +
+                '<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">' + sec.title + '</h2>' +
+                '<span class="font-mono text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">' + filtered.length + ' items</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 gap-gutter-md">' + cardsHtml + '</div>' +
+            '</section>'
+          );
+        }).join('');
+      }
+
+      // Scroll-spy for active tab
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveTab(entry.target.getAttribute('data-sec-id'));
+            }
+          });
+        }, { rootMargin: '-180px 0px -60% 0px', threshold: 0.05 });
+        setTimeout(function () {
+          document.querySelectorAll('#menu-sections > section').forEach(function (s) { obs.observe(s); });
+        }, 100);
+      }
+
+      // Customization Modal Logic
+      var custDialog = document.getElementById('customize-dialog');
+      var addedDialog = document.getElementById('added-dialog');
+      var activeItem = null;
+      var activeQty = 1;
+      var activeSelections = {}; // groupId -> array of option labels
+
+      function computeExtra() {
+        if (!activeItem || !activeItem.groups) return 0;
+        var extra = 0;
+        activeItem.groups.forEach(function (g) {
+          var sel = activeSelections[g.id] || [];
+          g.options.forEach(function (opt) {
+            if (sel.indexOf(opt.label) !== -1) extra += opt.price;
+          });
+        });
+        return extra;
+      }
+
+      function updateModalPrice() {
+        if (!activeItem) return;
+        var unitTotal = activeItem.price + computeExtra();
+        var grand = unitTotal * activeQty;
+        document.getElementById('cust-qty').textContent = activeQty;
+        document.getElementById('cust-total-price').textContent = 'â‚¹' + grand;
+      }
+
+      function renderCustGroups() {
+        var container = document.getElementById('cust-groups');
+        container.innerHTML = activeItem.groups.map(function (g) {
+          var sel = activeSelections[g.id] || [];
+          var reqBadge = g.required
+            ? '<span class="px-2 py-0.5 rounded-full bg-orange-container text-on-orange-container font-body text-label-sm">Required</span>'
+            : '<span class="font-body text-label-sm text-light-on-surface-variant">Optional</span>';
+
+          var optsHtml = g.options.map(function (opt) {
+            var isSelected = sel.indexOf(opt.label) !== -1;
+            var priceTag = opt.price > 0 ? ' (+â‚¹' + opt.price + ')' : '';
+            return (
+              '<button type="button" data-group="' + g.id + '" data-type="' + g.type + '" data-opt="' + opt.label + '" ' +
+              'class="cust-opt-btn px-3.5 py-2 rounded-full border text-label-md transition-colors duration-state-change ' +
+              (isSelected
+                ? 'bg-light-primary text-light-on-primary border-light-primary'
+                : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container') + '">' +
+              opt.label + priceTag + '</button>'
+            );
+          }).join('');
+
+          return (
+            '<div class="flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-center justify-between">' +
+                '<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + g.label + '</span>' +
+                reqBadge +
+              '</div>' +
+              '<div class="flex flex-wrap gap-gutter-sm">' + optsHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function openCustomization(item) {
+        activeItem = item;
+        activeQty = 1;
+        activeSelections = {};
+        item.groups.forEach(function (g) {
+          if (g.required && g.options.length > 0) {
+            activeSelections[g.id] = [g.options[0].label];
+          } else {
+            activeSelections[g.id] = [];
+          }
+        });
+        document.getElementById('cust-img').src = item.img;
+        document.getElementById('cust-title').textContent = item.name;
+        document.getElementById('cust-question').textContent = item.question || ('Customize your ' + item.name);
+        document.getElementById('cust-base-price').textContent = 'Base: â‚¹' + item.price;
+        renderCustGroups();
+        updateModalPrice();
+        custDialog.showModal();
+      }
+
+      function addItemToCart(item, qty, customsList, unitExtra) {
+        var cart = getCart();
+        cart.push({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          qty: qty,
+          img: item.img,
+          customs: customsList,
+          unitExtra: unitExtra
+        });
+        saveCart(cart);
+
+        var total = (item.price + unitExtra) * qty;
+        document.getElementById('added-summary').textContent = item.name + ' Ã— ' + qty + ' â€¢ â‚¹' + total;
+        document.getElementById('added-customs').textContent = customsList.length ? customsList.join(', ') : 'Standard preparation';
+        addedDialog.showModal();
+      }
+
+      document.getElementById('cust-groups').addEventListener('click', function (e) {
+        var btn = e.target.closest('.cust-opt-btn');
+        if (!btn) return;
+        var gId = btn.getAttribute('data-group');
+        var gType = btn.getAttribute('data-type');
+        var optLabel = btn.getAttribute('data-opt');
+        if (gType === 'single') {
+          activeSelections[gId] = [optLabel];
+        } else {
+          var arr = activeSelections[gId] || [];
+          var idx = arr.indexOf(optLabel);
+          if (idx === -1) arr.push(optLabel);
+          else arr.splice(idx, 1);
+          activeSelections[gId] = arr;
+        }
+        renderCustGroups();
+        updateModalPrice();
+      });
+
+      document.getElementById('cust-qty-minus').addEventListener('click', function () {
+        if (activeQty > 1) { activeQty--; updateModalPrice(); }
+      });
+      document.getElementById('cust-qty-plus').addEventListener('click', function () {
+        activeQty++; updateModalPrice();
+      });
+      document.getElementById('cust-close-btn').addEventListener('click', function () { custDialog.close(); });
+      document.getElementById('cust-cancel-btn').addEventListener('click', function () { custDialog.close(); });
+      document.getElementById('explore-more-btn').addEventListener('click', function () { addedDialog.close(); });
+
+      document.getElementById('cust-confirm-btn').addEventListener('click', function () {
+        if (!activeItem) return;
+        var customsList = [];
+        activeItem.groups.forEach(function (g) {
+          var sel = activeSelections[g.id] || [];
+          g.options.forEach(function (opt) {
+            if (sel.indexOf(opt.label) !== -1) {
+              customsList.push(opt.price > 0 ? opt.label + ' (+â‚¹' + opt.price + ')' : opt.label);
+            }
+          });
+        });
+        var extra = computeExtra();
+        custDialog.close();
+        addItemToCart(activeItem, activeQty, customsList, extra);
+      });
+
+      menuContainer.addEventListener('click', function (e) {
+        var btn = e.target.closest('.add-item-btn');
+        if (!btn) return;
+        var item = allItemsMap[btn.getAttribute('data-add-id')];
+        if (!item) return;
+        if (item.groups && item.groups.length > 0) {
+          openCustomization(item);
+        } else {
+          addItemToCart(item, 1, [], 0);
+        }
+      });
+
+      document.getElementById('cat-search').addEventListener('input', function (e) {
+        renderSections(e.target.value);
+      });
+
+      renderSections('');
+      updateCartBadges(getCart());
+
+      // Handle ?cat= scroll on load
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var cat = params.get('cat');
+        if (cat && cat !== 'drinks') {
+          var target = document.getElementById('sec-' + cat);
+          if (target) {
+            setActiveTab(cat);
+            setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

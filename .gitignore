@@ -1,0 +1,8 @@
+node_modules/
+dist/
+server/db.json
+tsconfig.tsbuildinfo
+.env
+.env.*
+*.log
+.DS_Store

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal â€” Brew &amp; Bite â€” Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Modal</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Bottom-sheet and centered dialog containers for product customization, add-to-cart confirmation, and order alerts.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">standard</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Use for the product customization sheet and add-to-cart continuation prompt.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: modal-standard -->
+      <dialog
+        data-component-id="modal-standard"
+        data-component-type="modal"
+        data-component-variant="standard"
+        aria-labelledby="modal-standard-01-title"
+        aria-describedby="modal-standard-01-desc modal-standard-01-body"
+        class="w-full max-w-md rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-xl shadow-lg border border-light-outline-variant/40 backdrop:bg-charcoal/50"
+      >
+        <header class="flex items-start justify-between gap-gutter-md mb-4">
+          <div>
+            <h2 id="modal-standard-01-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Customize Item</h2>
+            <p id="modal-standard-01-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select your preferences below.</p>
+          </div>
+          <button type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div id="modal-standard-01-body" class="py-2">
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Customization groups and add-ons appear here.</p>
+        </div>
+
+        <footer class="flex items-center justify-end gap-gutter-sm mt-6 pt-4 border-t border-light-outline-variant">
+          <button type="button" class="px-5 py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button type="button" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">
+            <span data-design-text-token="label-lg">Confirm &amp; Add to Cart</span>
+          </button>
+        </footer>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">alert</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Use for confirming destructive actions such as cancelling an order in the admin dashboard.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: modal-alert -->
+      <dialog
+        role="alertdialog"
+        data-component-id="modal-alert"
+        data-component-type="modal"
+        data-component-variant="alert"
+        aria-labelledby="modal-alert-01-title"
+        aria-describedby="modal-alert-01-body"
+        class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-xl shadow-lg border border-light-outline-variant/40 backdrop:bg-charcoal/50"
+      >
+        <header class="mb-3">
+          <h2 id="modal-alert-01-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Cancel order?</h2>
+        </header>
+
+        <div id="modal-alert-01-body" class="mb-6">
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">This will mark the order as cancelled and notify the table.</p>
+        </div>
+
+        <footer class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" class="px-5 py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">
+            <span data-design-text-token="label-lg">Keep Order</span>
+          </button>
+          <button type="button" class="px-5 py-2.5 rounded-full bg-light-error text-light-on-error font-body text-label-lg">
+            <span data-design-text-token="label-lg">Cancel Order</span>
+          </button>
+        </footer>
+      </dialog>
+    </div>
+  </section>
+
+</body>
+</html>

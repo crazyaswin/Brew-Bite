@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew &amp; Bite â€” Welcome</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes logoReveal {
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes progressFill {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .anim-logo { animation: logoReveal 0.65s cubic-bezier(0.2, 0, 0, 1) forwards; }
+    .anim-title { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.2, 0, 0, 1) 0.25s forwards; }
+    .anim-tagline { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.2, 0, 0, 1) 0.45s forwards; }
+    .anim-cta { opacity: 0; animation: fadeUp 0.5s cubic-bezier(0.2, 0, 0, 1) 0.65s forwards; }
+    .anim-bar { transform-origin: left; animation: progressFill 2.8s linear forwards; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="min-h-screen max-w-md mx-auto flex flex-col justify-between px-gutter-xl py-section bg-light-surface relative overflow-hidden">
+    <!-- Top Table QR Pill -->
+    <header class="flex items-center justify-between pt-2">
+      <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md text-orange" aria-hidden="true">qr_code_scanner</span>
+        <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md" id="intro-table-badge">Table 04</span>
+      </div>
+      <a href="../main-menu/MainMenu.html" class="font-body text-label-md text-light-on-surface-variant hover:text-light-on-surface px-3 py-1.5 rounded-full transition-colors duration-state-change">
+        <span data-design-text-token="label-md">Skip</span>
+      </a>
+    </header>
+
+    <!-- Center Brand Introduction -->
+    <section class="flex flex-col items-center text-center gap-gutter-lg my-auto py-8">
+      <div class="anim-logo w-24 h-24 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-md border-4 border-orange-container">
+        <span class="material-symbols-outlined text-display-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">local_cafe</span>
+      </div>
+
+      <div class="anim-title flex flex-col items-center gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface tracking-tight" data-design-text-token="display-lg-mobile">
+          BREW &amp; BITE
+        </h1>
+        <div class="w-12 h-0.5 rounded-full bg-burnt-orange"></div>
+      </div>
+
+      <p class="anim-tagline font-body text-body-lg text-light-on-surface-variant max-w-xs text-pretty" data-design-text-token="body-lg">
+        Freshly Made. Happily Served.
+      </p>
+
+      <!-- Subtle Auto-Transition Progress -->
+      <div class="anim-cta w-48 flex flex-col items-center gap-gutter-sm mt-2">
+        <div class="w-full h-1 rounded-full bg-light-surface-container-high overflow-hidden">
+          <div class="anim-bar w-full h-full bg-orange rounded-full"></div>
+        </div>
+        <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Opening your table menu...</span>
+      </div>
+    </section>
+
+    <!-- Bottom Action -->
+    <footer class="anim-cta flex flex-col items-center gap-gutter-md pb-4">
+      <a
+        href="../main-menu/MainMenu.html"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change"
+      >
+        <span data-design-text-token="label-lg">Explore Menu</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+        No app needed &bull; Order straight from your table
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var tbl = params.get('table') || localStorage.getItem('bb_table') || '04';
+        localStorage.setItem('bb_table', tbl);
+        var badge = document.getElementById('intro-table-badge');
+        if (badge) badge.textContent = 'Table ' + tbl;
+      } catch (e) {}
+
+      // Highlight Explore Menu once brand intro animation completes
+      setTimeout(function () {
+        var label = document.querySelector('.anim-cta span[data-design-text-token="label-sm"]');
+        if (label) label.textContent = 'Menu ready â€” tap below to start';
+      }, 2800);
+    })();
+  </script>
+</body>
+</html>

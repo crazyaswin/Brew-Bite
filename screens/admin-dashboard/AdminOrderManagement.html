@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew &amp; Bite â€” Admin Order Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- ADMIN LOGIN VIEW -->
+  <section id="admin-login-view" hidden class="min-h-screen flex items-center justify-center p-gutter-xl bg-light-surface">
+    <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest p-gutter-xl shadow-md border border-light-outline-variant/50 flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">storefront</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">BREW &amp; BITE Staff</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kitchen &amp; Order Management Portal</p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" class="flex flex-col gap-gutter-md">
+        <div>
+          <label for="staff-email" class="block font-body text-label-md text-light-on-surface mb-1">Staff Email or Username</label>
+          <input id="staff-email" type="text" value="kitchen@brewandbite.cafe" required class="w-full px-4 py-2.5 rounded-md border border-light-outline-variant bg-light-surface text-body-md focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+        <div>
+          <label for="staff-pass" class="block font-body text-label-md text-light-on-surface mb-1">Password</label>
+          <input id="staff-pass" type="password" value="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required class="w-full px-4 py-2.5 rounded-md border border-light-outline-variant bg-light-surface text-body-md focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+        <button type="submit" class="w-full mt-2 py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Sign In to Kitchen Dashboard</span>
+        </button>
+      </form>
+      <a href="../main-menu/MainMenu.html" class="text-center font-body text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+        &larr; Return to Customer Menu
+      </a>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD VIEW -->
+  <div id="admin-dashboard-view" class="min-h-screen flex flex-col">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-6 py-3.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">storefront</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">BREW &amp; BITE &bull; Kitchen Orders</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Live table orders &amp; customization tickets</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div id="new-order-toast" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-orange-container text-on-orange-container font-body text-label-md">
+            <span class="w-2 h-2 rounded-full bg-orange"></span>
+            <span data-design-text-token="label-md">Live Sync Active</span>
+          </div>
+          <a href="../main-menu/MainMenu.html" class="px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-label-md hover:bg-light-surface-container">
+            Customer Menu
+          </a>
+          <button type="button" id="staff-logout-btn" class="px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md hover:bg-light-surface-container-high">
+            Lock Portal
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 flex flex-col gap-gutter-xl">
+      <!-- KPI Summary Strip -->
+      <section aria-label="Order metrics" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+        <div class="rounded-lg bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/40 shadow-sm">
+          <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Orders</p>
+          <p id="kpi-total" class="font-mono text-headline-lg text-light-on-surface tabular-nums mt-1">0</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/40 shadow-sm">
+          <p class="font-body text-label-md text-orange" data-design-text-token="label-md">Pending / New</p>
+          <p id="kpi-pending" class="font-mono text-headline-lg text-orange tabular-nums mt-1">0</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/40 shadow-sm">
+          <p class="font-body text-label-md text-warning" data-design-text-token="label-md">Preparing</p>
+          <p id="kpi-preparing" class="font-mono text-headline-lg text-warning tabular-nums mt-1">0</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/40 shadow-sm">
+          <p class="font-body text-label-md text-success" data-design-text-token="label-md">Ready</p>
+          <p id="kpi-ready" class="font-mono text-headline-lg text-success tabular-nums mt-1">0</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/40 shadow-sm col-span-2 sm:col-span-1">
+          <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Completed</p>
+          <p id="kpi-completed" class="font-mono text-headline-lg text-light-on-surface tabular-nums mt-1">0</p>
+        </div>
+      </section>
+
+      <!-- Search & Filter Bar -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="relative w-full md:max-w-sm">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            id="order-search"
+            type="search"
+            placeholder="Search order code (e.g. BB-2026-00125)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+        </div>
+
+        <div id="status-filter-bar" role="tablist" aria-label="Filter orders by status" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+          <button type="button" data-filter="All" class="st-tab shrink-0 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-md">All</button>
+          <button type="button" data-filter="New Order" class="st-tab shrink-0 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md">New Order</button>
+          <button type="button" data-filter="Accepted" class="st-tab shrink-0 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md">Accepted</button>
+          <button type="button" data-filter="Preparing" class="st-tab shrink-0 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md">Preparing</button>
+          <button type="button" data-filter="Ready" class="st-tab shrink-0 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md">Ready</button>
+          <button type="button" data-filter="Completed" class="st-tab shrink-0 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md">Completed</button>
+          <button type="button" data-filter="Cancelled" class="st-tab shrink-0 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md">Cancelled</button>
+        </div>
+      </section>
+
+      <!-- Orders Grid -->
+      <section id="orders-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Rendered by JS -->
+      </section>
+
+      <div id="orders-empty" hidden class="rounded-xl bg-light-surface-container-low p-12 text-center border border-light-outline-variant/40">
+        <p class="font-title text-title-lg text-light-on-surface">No matching orders found</p>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1">Try clearing the order code search or switching the status filter.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <dialog id="cancel-alert-dialog" role="alertdialog" class="w-full max-w-sm m-auto rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-xl shadow-xl border border-light-outline-variant/40 backdrop:bg-charcoal/50">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">Cancel this order?</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant mb-5" id="cancel-order-msg">Order will be marked as Cancelled.</p>
+    <div class="flex items-center justify-end gap-gutter-sm">
+      <button type="button" id="cancel-abort-btn" class="px-4 py-2 rounded-full border border-light-outline-variant text-label-lg">Keep Order</button>
+      <button type="button" id="cancel-confirm-btn" class="px-5 py-2 rounded-full bg-light-error text-light-on-error text-label-lg">Cancel Order</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var seedOrders = [
+        {
+          id: 'BB-2026-00125',
+          table: '04',
+          time: '09:24 AM',
+          status: 'New Order',
+          total: 350,
+          items: [
+            { name: 'Lemon Juice', qty: 2, price: 40, unitExtra: 10, customs: ['Sweet', 'Without Ice', 'Extra Lemon (+â‚¹10)'] },
+            { name: 'Chocolate Milkshake', qty: 1, price: 100, unitExtra: 40, customs: ['Thick (+â‚¹20)', 'Extra Chocolate (+â‚¹20)'] },
+            { name: 'Veg Sandwich', qty: 1, price: 90, unitExtra: 20, customs: ['Extra Cheese', 'No Onion'] }
+          ]
+        },
+        {
+          id: 'BB-2026-00124',
+          table: '02',
+          time: '09:18 AM',
+          status: 'Preparing',
+          total: 290,
+          items: [
+            { name: 'Margherita Pizza', qty: 1, price: 150, unitExtra: 40, customs: ['Medium (10")', 'Thin Crust', 'Extra Cheese (+â‚¹40)'] },
+            { name: 'Artisan Cappuccino', qty: 1, price: 100, unitExtra: 0, customs: ['Standard'] }
+          ]
+        },
+        {
+          id: 'BB-2026-00123',
+          table: '07',
+          time: '09:10 AM',
+          status: 'Ready',
+          total: 180,
+          items: [
+            { name: 'Veg Burger', qty: 1, price: 100, unitExtra: 0, customs: ['Medium Spice', 'No Tomato'] },
+            { name: 'French Fries', qty: 1, price: 80, unitExtra: 0, customs: ['Standard'] }
+          ]
+        },
+        {
+          id: 'BB-2026-00122',
+          table: '01',
+          time: '08:55 AM',
+          status: 'Completed',
+          total: 140,
+          items: [
+            { name: 'Watermelon Juice', qty: 2, price: 60, unitExtra: 0, customs: ['Less Sugar', 'With Ice'] }
+          ]
+        }
+      ];
+
+      function getOrders() {
+        try {
+          var raw = localStorage.getItem('bb_orders');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed.length > 0) return parsed;
+          }
+          localStorage.setItem('bb_orders', JSON.stringify(seedOrders));
+        } catch (e) {}
+        return seedOrders.slice();
+      }
+
+      function saveOrders(list) {
+        try { localStorage.setItem('bb_orders', JSON.stringify(list)); } catch (e) {}
+      }
+
+      var currentFilter = 'All';
+      var searchQuery = '';
+      var pendingCancelId = null;
+
+      function statusBadgeClass(st) {
+        if (st === 'New Order') return 'bg-orange-container text-on-orange-container';
+        if (st === 'Accepted') return 'bg-light-secondary-container text-light-on-secondary-container';
+        if (st === 'Preparing') return 'bg-warning-container text-on-warning-container';
+        if (st === 'Ready') return 'bg-success-container text-on-success-container';
+        if (st === 'Cancelled') return 'bg-light-error-container text-light-on-error-container';
+        return 'bg-light-surface-container text-light-on-surface-variant';
+      }
+
+      function renderDashboard() {
+        var orders = getOrders();
+
+        document.getElementById('kpi-total').textContent = orders.length;
+        document.getElementById('kpi-pending').textContent = orders.filter(function (o) { return o.status === 'New Order' || o.status === 'Accepted'; }).length;
+        document.getElementById('kpi-preparing').textContent = orders.filter(function (o) { return o.status === 'Preparing'; }).length;
+        document.getElementById('kpi-ready').textContent = orders.filter(function (o) { return o.status === 'Ready'; }).length;
+        document.getElementById('kpi-completed').textContent = orders.filter(function (o) { return o.status === 'Completed'; }).length;
+
+        var filtered = orders.filter(function (o) {
+          var matchStatus = currentFilter === 'All' || o.status === currentFilter;
+          var matchQuery = !searchQuery || o.id.toLowerCase().indexOf(searchQuery) !== -1 || ('table ' + o.table).toLowerCase().indexOf(searchQuery) !== -1;
+          return matchStatus && matchQuery;
+        });
+
+        var grid = document.getElementById('orders-grid');
+        var empty = document.getElementById('orders-empty');
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.hidden = false;
+          return;
+        }
+        empty.hidden = true;
+
+        grid.innerHTML = filtered.map(function (o) {
+          var itemsHtml = (o.items || []).map(function (it) {
+            var customsHtml = (it.customs || []).map(function (c) {
+              return '<span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-sm">' + c + '</span>';
+            }).join('');
+
+            return (
+              '<div class="py-2 border-b border-light-outline-variant/30 last:border-b-0 flex flex-col gap-1">' +
+                '<div class="flex items-center justify-between">' +
+                  '<span class="font-title text-title-md text-light-on-surface">' + it.name + ' &times; ' + it.qty + '</span>' +
+                  '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">â‚¹' + ((it.price + (it.unitExtra || 0)) * it.qty) + '</span>' +
+                '</div>' +
+                '<div class="flex flex-wrap gap-1.5">' + customsHtml + '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          return (
+            '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" ' +
+            'class="h-full rounded-lg bg-light-surface-container-lowest p-gutter-lg shadow-sm border border-light-outline-variant/50 flex flex-col justify-between gap-gutter-md">' +
+              '<div>' +
+                '<header class="flex items-start justify-between gap-gutter-sm pb-3 border-b border-light-outline-variant/40">' +
+                  '<div>' +
+                    '<div class="flex items-center gap-gutter-sm">' +
+                      '<span class="font-mono text-title-lg text-light-primary tabular-nums">' + o.id + '</span>' +
+                      '<span class="px-2.5 py-0.5 rounded-full font-body text-label-sm ' + statusBadgeClass(o.status) + '">' + o.status + '</span>' +
+                    '</div>' +
+                    '<p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Table <span class="font-mono tabular-nums font-bold">' + o.table + '</span> &bull; ' + o.time + '</p>' +
+                  '</div>' +
+                  '<span class="font-mono text-headline-md text-light-on-surface tabular-nums">â‚¹' + o.total + '</span>' +
+                '</header>' +
+                '<div class="py-2 flex flex-col">' + itemsHtml + '</div>' +
+              '</div>' +
+              '<footer class="flex flex-wrap items-center gap-gutter-sm pt-3 border-t border-light-outline-variant/40">' +
+                '<button type="button" data-id="' + o.id + '" data-next="Accepted" class="ord-btn px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high font-body text-label-md">Accept Order</button>' +
+                '<button type="button" data-id="' + o.id + '" data-next="Preparing" class="ord-btn px-3.5 py-1.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-md">Start Preparing</button>' +
+                '<button type="button" data-id="' + o.id + '" data-next="Ready" class="ord-btn px-3.5 py-1.5 rounded-full bg-success-container text-on-success-container font-body text-label-md">Mark Ready</button>' +
+                '<button type="button" data-id="' + o.id + '" data-next="Completed" class="ord-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md">Complete</button>' +
+                '<button type="button" data-id="' + o.id + '" data-next="Cancelled" class="ord-cancel-btn ml-auto px-3 py-1.5 rounded-full text-light-error hover:bg-light-error-container font-body text-label-md">Cancel</button>' +
+              '</footer>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('status-filter-bar').addEventListener('click', function (e) {
+        var btn = e.target.closest('.st-tab');
+        if (!btn) return;
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.st-tab').forEach(function (t) {
+          var active = t === btn;
+          t.className = 'st-tab shrink-0 px-4 py-2 rounded-full font-body text-label-md ' +
+            (active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-on-surface-variant');
+        });
+        renderDashboard();
+      });
+
+      document.getElementById('order-search').addEventListener('input', function (e) {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderDashboard();
+      });
+
+      var cancelDialog = document.getElementById('cancel-alert-dialog');
+      document.getElementById('orders-grid').addEventListener('click', function (e) {
+        var btn = e.target.closest('.ord-btn');
+        if (btn) {
+          var id = btn.getAttribute('data-id');
+          var next = btn.getAttribute('data-next');
+          var orders = getOrders();
+          orders.forEach(function (o) { if (o.id === id) o.status = next; });
+          saveOrders(orders);
+          renderDashboard();
+          return;
+        }
+        var cBtn = e.target.closest('.ord-cancel-btn');
+        if (cBtn) {
+          pendingCancelId = cBtn.getAttribute('data-id');
+          document.getElementById('cancel-order-msg').textContent = 'Order ' + pendingCancelId + ' will be marked as Cancelled.';
+          cancelDialog.showModal();
+        }
+      });
+
+      document.getElementById('cancel-abort-btn').addEventListener('click', function () { cancelDialog.close(); });
+      document.getElementById('cancel-confirm-btn').addEventListener('click', function () {
+        if (pendingCancelId) {
+          var orders = getOrders();
+          orders.forEach(function (o) { if (o.id === pendingCancelId) o.status = 'Cancelled'; });
+          saveOrders(orders);
+          renderDashboard();
+        }
+        cancelDialog.close();
+      });
+
+      document.getElementById('staff-logout-btn').addEventListener('click', function () {
+        document.getElementById('admin-dashboard-view').hidden = true;
+        document.getElementById('admin-login-view').hidden = false;
+      });
+      document.getElementById('admin-login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('admin-login-view').hidden = true;
+        document.getElementById('admin-dashboard-view').hidden = false;
+        renderDashboard();
+      });
+
+      // Live storage listener for automatic new-order updates
+      window.addEventListener('storage', function (e) {
+        if (e.key === 'bb_orders') renderDashboard();
+      });
+
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>

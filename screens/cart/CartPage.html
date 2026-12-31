@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew &amp; Bite â€” Cart &amp; Order Review</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen max-w-3xl mx-auto flex flex-col pb-24">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/50 px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a
+          id="back-link"
+          href="../category-menu/CategoryMenu.html?cat=drinks"
+          aria-label="Back to Menu"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 id="page-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your Cart</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">BREW &amp; BITE &bull; <span id="cart-table" class="font-mono tabular-nums">Table 04</span></p>
+        </div>
+      </div>
+
+      <a href="../category-menu/CategoryMenu.html?cat=drinks" class="px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-md hover:bg-light-surface-container-high">
+        <span data-design-text-token="label-md">+ Add More</span>
+      </a>
+    </header>
+
+    <!-- STEP 1: CART VIEW -->
+    <main id="cart-view" class="flex-1 px-page-margin pt-4 flex flex-col gap-gutter-lg">
+      <div id="cart-items-list" class="flex flex-col gap-gutter-md"></div>
+
+      <!-- Empty Cart State -->
+      <section id="empty-cart-state" hidden class="my-auto py-12 px-6 rounded-xl bg-light-surface-container-low border border-light-outline-variant/40 text-center flex flex-col items-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
+          <span class="material-symbols-outlined text-display-lg" aria-hidden="true">shopping_bag</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your cart is empty</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1 max-w-xs mx-auto" data-design-text-token="body-md">Looks like you haven't added any fresh juices, shakes, or bites yet.</p>
+        </div>
+        <a href="../main-menu/MainMenu.html" class="px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm">
+          <span data-design-text-token="label-lg">Explore Menu</span>
+        </a>
+      </section>
+
+      <!-- Cart Summary -->
+      <section id="cart-summary-card" class="rounded-lg bg-light-surface-container-lowest p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-light-on-surface mb-1" data-design-text-token="title-lg">Bill Summary</h2>
+        <div class="flex items-center justify-between text-body-md text-light-on-surface-variant">
+          <span data-design-text-token="body-md">Items Subtotal</span>
+          <span id="sum-subtotal" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">â‚¹280</span>
+        </div>
+        <div class="flex items-center justify-between text-body-md text-light-on-surface-variant">
+          <span data-design-text-token="body-md">Customization Charges</span>
+          <span id="sum-custom" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">â‚¹60</span>
+        </div>
+        <div class="flex items-center justify-between text-body-md text-light-on-surface-variant">
+          <span data-design-text-token="body-md">Taxes (5% GST)</span>
+          <span id="sum-tax" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">â‚¹17</span>
+        </div>
+        <div class="border-t border-light-outline-variant/50 pt-3 mt-1 flex items-center justify-between">
+          <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Final Total</span>
+          <span id="sum-total" class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">â‚¹357</span>
+        </div>
+
+        <button
+          type="button"
+          id="proceed-review-btn"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full mt-3 inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change"
+        >
+          <span data-design-text-token="label-lg">Proceed to Order Confirmation</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- STEP 2: ORDER REVIEW & CONFIRMATION VIEW -->
+    <main id="review-view" hidden class="flex-1 px-page-margin pt-4 flex flex-col gap-gutter-lg">
+      <section class="rounded-lg bg-light-surface-container-lowest p-gutter-lg shadow-sm border border-light-outline-variant/40 flex items-center justify-between">
+        <div>
+          <span class="font-body text-label-sm text-orange uppercase tracking-wider" data-design-text-token="label-sm">Dine-In Order</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">BREW &amp; BITE</h2>
+        </div>
+        <div class="px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-md tabular-nums" id="review-table">
+          Table 04
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface-container-lowest p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant/40 pb-2">
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Order Summary</h3>
+          <button type="button" id="edit-cart-back-btn" class="font-body text-label-md text-orange hover:underline">Modify Cart</button>
+        </div>
+        <div id="review-items-list" class="flex flex-col gap-gutter-md"></div>
+        <div class="border-t border-light-outline-variant/50 pt-3 flex items-center justify-between">
+          <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Final Payable Amount</span>
+          <span id="review-total" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">â‚¹357</span>
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface-container-low p-gutter-lg border border-light-outline-variant/40 flex flex-col gap-gutter-md text-center">
+        <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ready to place your order?</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Your order goes straight to our kitchen bar. Payment can be settled after dining.</p>
+        <div class="flex items-center gap-gutter-sm">
+          <a
+            href="../main-menu/MainMenu.html"
+            class="flex-1 px-4 py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg text-center"
+          >
+            <span data-design-text-token="label-lg">Back to Menu</span>
+          </a>
+          <a
+            href="../order-success/OrderSuccess.html"
+            id="confirm-order-btn"
+            class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-4 py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Confirm Order</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Edit Customization Modal -->
+    <dialog id="edit-note-dialog" class="w-full max-w-sm m-auto rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-xl shadow-xl border border-light-outline-variant/40 backdrop:bg-charcoal/50">
+      <h2 class="font-headline text-headline-md text-light-on-surface mb-1" id="edit-item-title">Edit Customization</h2>
+      <p class="font-body text-body-sm text-light-on-surface-variant mb-3">Adjust preferences or add a special kitchen note:</p>
+      <input id="edit-custom-input" type="text" class="w-full px-3.5 py-2.5 rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+      <div class="flex items-center justify-end gap-gutter-sm mt-5">
+        <button type="button" id="edit-cancel-btn" class="px-4 py-2 rounded-full border border-light-outline-variant text-label-lg">Cancel</button>
+        <button type="button" id="edit-save-btn" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary text-label-lg">Save Changes</button>
+      </div>
+    </dialog>
+
+    <!-- Persistent Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant/60 shadow-lg">
+      <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
+        <a href="../main-menu/MainMenu.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../category-menu/CategoryMenu.html?cat=drinks" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Menu</span>
+        </a>
+        <a href="../cart/CartPage.html" aria-current="page" class="relative flex flex-col items-center justify-center gap-0.5 text-light-primary font-bold">
+          <div class="relative">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shopping_bag</span>
+            <span id="nav-cart-count" class="absolute -top-1 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-orange text-on-orange font-mono text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </div>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Cart</span>
+        </a>
+        <a href="../order-success/OrderSuccess.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Orders</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var defaultCart = [
+        { id: 'lemon-juice', name: 'Lemon Juice', price: 40, qty: 2, img: '../../images/cat_fresh_juice.jpg', customs: ['Sweet', 'Without Ice', 'Extra Lemon (+â‚¹10)'], unitExtra: 10 },
+        { id: 'chocolate-shake', name: 'Chocolate Milkshake', price: 100, qty: 1, img: '../../images/cat_milkshake.jpg', customs: ['Thick (+â‚¹20)', 'Extra Chocolate (+â‚¹20)'], unitExtra: 40 },
+        { id: 'veg-sandwich', name: 'Veg Sandwich', price: 90, qty: 1, img: '../../images/cat_sandwich.jpg', customs: ['Toasted', 'Extra Cheese (+â‚¹30)', 'No Onion'], unitExtra: 30 }
+      ];
+
+      function getCart() {
+        try {
+          var raw = localStorage.getItem('bb_cart');
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return defaultCart.slice();
+      }
+
+      function saveCart(c) {
+        try { localStorage.setItem('bb_cart', JSON.stringify(c)); } catch (e) {}
+      }
+
+      var tableNo = '04';
+      try { tableNo = localStorage.getItem('bb_table') || '04'; } catch (e) {}
+      document.getElementById('cart-table').textContent = 'Table ' + tableNo;
+      document.getElementById('review-table').textContent = 'Table ' + tableNo;
+
+      var editingIdx = -1;
+      var editDialog = document.getElementById('edit-note-dialog');
+
+      function renderCart() {
+        var cart = getCart();
+        var listEl = document.getElementById('cart-items-list');
+        var emptyEl = document.getElementById('empty-cart-state');
+        var sumCard = document.getElementById('cart-summary-card');
+        var navCount = document.getElementById('nav-cart-count');
+
+        var totalQty = cart.reduce(function (s, i) { return s + (i.qty || 1); }, 0);
+        navCount.textContent = totalQty;
+        navCount.hidden = totalQty === 0;
+
+        if (cart.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.hidden = false;
+          sumCard.hidden = true;
+          return;
+        }
+        emptyEl.hidden = true;
+        sumCard.hidden = false;
+
+        var subtotal = 0;
+        var customTotal = 0;
+
+        listEl.innerHTML = cart.map(function (item, idx) {
+          var unitBase = item.price;
+          var unitExtra = item.unitExtra || 0;
+          var rowTotal = (unitBase + unitExtra) * item.qty;
+          subtotal += unitBase * item.qty;
+          customTotal += unitExtra * item.qty;
+          var customsText = item.customs && item.customs.length ? item.customs.join(' â€¢ ') : 'Standard preparation';
+
+          return (
+            '<article class="rounded-lg bg-light-surface-container-lowest p-gutter-md shadow-sm border border-light-outline-variant/40 flex gap-gutter-md items-start">' +
+              '<img src="' + item.img + '" alt="' + item.name + '" class="w-20 h-20 rounded-md object-cover shrink-0 bg-light-surface-container">' +
+              '<div class="flex-1 min-w-0 flex flex-col gap-1">' +
+                '<div class="flex items-start justify-between gap-gutter-sm">' +
+                  '<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + item.name + '</h3>' +
+                  '<span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">â‚¹' + rowTotal + '</span>' +
+                '</div>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">' + customsText + '</p>' +
+                '<p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">â‚¹' + (unitBase + unitExtra) + ' each</p>' +
+                '<div class="flex items-center justify-between pt-2">' +
+                  '<div class="inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container border border-light-outline-variant/60 px-1.5 py-0.5">' +
+                    '<button type="button" data-action="minus" data-idx="' + idx + '" aria-label="Decrease quantity" class="cart-act w-7 h-7 rounded-full flex items-center justify-center hover:bg-light-surface-container-high"><span class="material-symbols-outlined text-title-md">remove</span></button>' +
+                    '<span class="font-mono text-mono-md tabular-nums min-w-[18px] text-center">' + item.qty + '</span>' +
+                    '<button type="button" data-action="plus" data-idx="' + idx + '" aria-label="Increase quantity" class="cart-act w-7 h-7 rounded-full flex items-center justify-center hover:bg-light-surface-container-high"><span class="material-symbols-outlined text-title-md">add</span></button>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-gutter-sm">' +
+                    '<button type="button" data-action="edit" data-idx="' + idx + '" class="cart-act font-body text-label-md text-light-primary hover:underline">Edit</button>' +
+                    '<button type="button" data-action="remove" data-idx="' + idx + '" class="cart-act font-body text-label-md text-light-error hover:underline">Remove</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        var tax = Math.round((subtotal + customTotal) * 0.05);
+        var finalTotal = subtotal + customTotal + tax;
+        document.getElementById('sum-subtotal').textContent = 'â‚¹' + subtotal;
+        document.getElementById('sum-custom').textContent = 'â‚¹' + customTotal;
+        document.getElementById('sum-tax').textContent = 'â‚¹' + tax;
+        document.getElementById('sum-total').textContent = 'â‚¹' + finalTotal;
+      }
+
+      document.getElementById('cart-items-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('.cart-act');
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute('data-idx'), 10);
+        var action = btn.getAttribute('data-action');
+        var cart = getCart();
+        if (!cart[idx]) return;
+
+        if (action === 'plus') cart[idx].qty += 1;
+        else if (action === 'minus') {
+          if (cart[idx].qty > 1) cart[idx].qty -= 1;
+          else cart.splice(idx, 1);
+        } else if (action === 'remove') {
+          cart.splice(idx, 1);
+        } else if (action === 'edit') {
+          editingIdx = idx;
+          document.getElementById('edit-item-title').textContent = 'Edit ' + cart[idx].name;
+          document.getElementById('edit-custom-input').value = (cart[idx].customs || []).join(', ');
+          editDialog.showModal();
+          return;
+        }
+        saveCart(cart);
+        renderCart();
+      });
+
+      document.getElementById('edit-cancel-btn').addEventListener('click', function () { editDialog.close(); });
+      document.getElementById('edit-save-btn').addEventListener('click', function () {
+        if (editingIdx < 0) return;
+        var cart = getCart();
+        var val = document.getElementById('edit-custom-input').value.trim();
+        cart[editingIdx].customs = val ? val.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : [];
+        saveCart(cart);
+        editDialog.close();
+        renderCart();
+      });
+
+      function showReview() {
+        var cart = getCart();
+        if (cart.length === 0) return;
+        var reviewList = document.getElementById('review-items-list');
+        var total = 0;
+        reviewList.innerHTML = cart.map(function (item) {
+          var rowTotal = (item.price + (item.unitExtra || 0)) * item.qty;
+          total += rowTotal;
+          return (
+            '<div class="flex items-start justify-between gap-gutter-sm">' +
+              '<div>' +
+                '<p class="font-title text-title-md text-light-on-surface">' + item.name + ' &times; ' + item.qty + '</p>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant">' + ((item.customs && item.customs.length) ? item.customs.join(', ') : 'Standard') + '</p>' +
+              '</div>' +
+              '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">â‚¹' + rowTotal + '</span>' +
+            '</div>'
+          );
+        }).join('');
+        var tax = Math.round(total * 0.05);
+        document.getElementById('review-total').textContent = 'â‚¹' + (total + tax);
+        document.getElementById('page-title').textContent = 'Review Order';
+        document.getElementById('cart-view').hidden = true;
+        document.getElementById('review-view').hidden = false;
+      }
+
+      document.getElementById('proceed-review-btn').addEventListener('click', showReview);
+      document.getElementById('edit-cart-back-btn').addEventListener('click', function () {
+        document.getElementById('page-title').textContent = 'Your Cart';
+        document.getElementById('review-view').hidden = true;
+        document.getElementById('cart-view').hidden = false;
+      });
+
+      document.getElementById('confirm-order-btn').addEventListener('click', function () {
+        var cart = getCart();
+        if (cart.length === 0) return;
+        var subtotal = cart.reduce(function (s, i) { return s + (i.price + (i.unitExtra || 0)) * i.qty; }, 0);
+        var total = subtotal + Math.round(subtotal * 0.05);
+        var code = 'BB-2026-' + String(Math.floor(10000 + Math.random() * 89999));
+        var newOrder = {
+          id: code,
+          table: tableNo,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          status: 'New Order',
+          items: cart,
+          total: total
+        };
+        try {
+          var existing = JSON.parse(localStorage.getItem('bb_orders') || '[]');
+          existing.unshift(newOrder);
+          localStorage.setItem('bb_orders', JSON.stringify(existing));
+          localStorage.setItem('bb_last_order', JSON.stringify(newOrder));
+          localStorage.setItem('bb_cart', JSON.stringify([]));
+        } catch (e) {}
+      });
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

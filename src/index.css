@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes logoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-logo {
+  animation: logoReveal 0.65s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+.anim-title {
+  opacity: 0;
+  animation: fadeUp 0.55s cubic-bezier(0.2, 0, 0, 1) 0.25s forwards;
+}
+.anim-tagline {
+  opacity: 0;
+  animation: fadeUp 0.55s cubic-bezier(0.2, 0, 0, 1) 0.45s forwards;
+}
+.anim-cta {
+  opacity: 0;
+  animation: fadeUp 0.5s cubic-bezier(0.2, 0, 0, 1) 0.65s forwards;
+}
+.anim-bar {
+  transform-origin: left;
+  animation: progressFill 2.8s linear forwards;
+}
+.anim-pop {
+  animation: popIn 0.5s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes foodReel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.anim-food-reel {
+  display: flex;
+  width: max-content;
+  animation: foodReel 28s linear infinite;
+}

@@ -616,6 +616,16 @@ app.delete('/api/admin/menu/items/:itemId', requireAdmin, (req, res) => {
   res.json({ ok: true });
 });
 
+// Serve built frontend (dist/) when deployed as a single full-stack service (e.g. Render / Railway)
+const DIST_DIR = path.join(__dirname, '..', 'dist');
+if (fs.existsSync(DIST_DIR)) {
+  app.use(express.static(DIST_DIR));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(DIST_DIR, 'index.html'));
+  });
+}
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Brew & Bite API server listening on http://0.0.0.0:${PORT}`);
